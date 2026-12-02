@@ -24,6 +24,8 @@ int main(){
     cout << "entrer le nom du fichier de destination : ";
     cin >> outfile;
 
+    Chiffrage(infile,outfile,key);
+
 
 
 

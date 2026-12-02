@@ -18,17 +18,23 @@ void Chiffrage(const string& infile, const string& outfile,int key) {
         throw invalid_argument("key invalide");
     }
 
-    f.open(infile);
-    f_out.open(outfile);
+    f.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + infile + ".txt");
+    f_out.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + outfile + ".txt");
 
 
     while (f) {
         string line;
         getline(f, line);
-
-        for (char c : line) {
-            if (c >= 65 and c <= 90 or  c >= 97 and c <= 122) {
-                c += key;
+        for (char& c : line) {
+            if ((c >= 65 and c <= 90) or  (c >= 97 and c <= 122)) {
+                //if (c + key > 90) {
+                    //key = (c+key)%90;
+                    c = static_cast<char>((int)c + key);
+               // }
+                //else if (c + key > 122) {
+                 //   key = (c+key)%122;
+                  //  c = static_cast<char>((int)c + key);
+                //}
             }
         }
 
@@ -36,7 +42,8 @@ void Chiffrage(const string& infile, const string& outfile,int key) {
     }
 
 
-
+    f.close();
+    f_out.close();
 
 
 }
