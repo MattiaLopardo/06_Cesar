@@ -17,11 +17,11 @@ void Dechiffrage(const std::string& chiffre, const std::string& dechiffre,int ke
         return;
     }
 
-    ifstream f;
+    ifstream f_in;
     ofstream f_out;
-    f.open("../fichiers_txt/" + chiffre + ".txt");
+    f_in.open("../fichiers_txt/" + chiffre + ".txt");
 
-    if (!f.is_open()) {
+    if (!f_in.is_open()) {
 
         throw std::runtime_error("Impossible d'ouvrir le fichier " + chiffre + "!");
     }
@@ -34,7 +34,7 @@ void Dechiffrage(const std::string& chiffre, const std::string& dechiffre,int ke
     }
 
     string line;
-    while (getline(f, line)) {
+    while (getline(f_in, line)) {
         for (char& c : line) {
             if (c >= 'A' && c <= 'Z') {
                 c = static_cast<char>('Z' - ('Z' - c + key)% 26);
@@ -45,13 +45,13 @@ void Dechiffrage(const std::string& chiffre, const std::string& dechiffre,int ke
         }
 
         f_out << line;
-        if (!f.eof()) {
+        if (!f_in.eof()) {
             f_out << endl;
         }
     }
 
 
-    f.close();
+    f_in.close();
     f_out.close();
 
 

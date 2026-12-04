@@ -17,7 +17,7 @@ int main(){
 
     if (key == 0) {
         cout << "Clé nulle : aucun fichier de sortie produit." << endl;
-        return 1;
+        return 0;
     }
 
     const string clair = "clair";
