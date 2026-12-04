@@ -6,6 +6,6 @@
 #define INC_06_CESAR_CHIFFRAGE_H
 #include <string>
 
-void Chiffrage(const std::string& infile, const std::string& outfile,int key);
+void Chiffrage(const std::string& clair, const std::string& chiffre,int key);
 
 #endif //INC_06_CESAR_CHIFFRAGE_H

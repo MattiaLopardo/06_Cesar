@@ -7,35 +7,37 @@
 
 using namespace std;
 
-void Chiffrage(const string& infile, const string& outfile,int key) {
+void Chiffrage(const string& clair, const string& chiffre,int key) {
 
     ifstream f;
     ofstream f_out;
-    if (key == 0) {
-        return;
-    }
-    else if (key < 0 or key > 25) {
-        throw invalid_argument("key invalide");
+    f.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + clair + ".txt");
+    f_out.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + chiffre + ".txt");
+
+    if (!f.is_open()) {
+
+        throw std::runtime_error("Impossible d'ouvrir le fichier " + clair + "!");
     }
 
-    f.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + infile + ".txt");
-    f_out.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + outfile + ".txt");
+    if (!f_out.is_open()) {
 
+        throw std::runtime_error("Impossible d'ouvrir le fichier " + chiffre + "!");
+    }
+
+    if (key < 0 or key > 25) {
+        throw std::invalid_argument("key invalide");
+    }
 
     while (f) {
         string line;
         getline(f, line);
         for (char& c : line) {
-            if ((c >= 65 and c <= 90) or  (c >= 97 and c <= 122)) {
-                //if (c + key > 90) {
-                    //key = (c+key)%90;
-                    c = static_cast<char>((int)c + key);
-               // }
-                //else if (c + key > 122) {
-                 //   key = (c+key)%122;
-                  //  c = static_cast<char>((int)c + key);
-                //}
+            if (c >= 'A' && c <= 'Z') {
+                c = static_cast<char>('A' + (c - 'A' + key)% 26);
+            }else if (c >= 'a' && c <= 'z') {
+                c = static_cast<char>('a' + (c - 'a' + key)% 26);
             }
+
         }
 
         f_out << line << endl;
