@@ -13,7 +13,7 @@ using namespace std;
 int main(){
 
     SetConsoleOutputCP(CP_UTF8); // Permet d'afficher des lettres accentuées
-    int key = 3;
+    int const key = 3;
 
     if (key == 0) {
         cout << "Clé nulle : aucun fichier de sortie produit." << endl;

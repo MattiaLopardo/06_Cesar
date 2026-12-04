@@ -9,24 +9,28 @@ using namespace std;
 
 void Chiffrage(const string& clair, const string& chiffre,int key) {
 
+    if (key < 0 or key > 25) {
+        throw std::invalid_argument("key invalide");
+    }
+    //Couvre le cas où la fonction est appelée pas depuis le main et avec key = 0.
+    if (key == 0) {
+        return;
+    }
+
     ifstream f;
     ofstream f_out;
-    f.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + clair + ".txt");
+    f.open("../fichiers_txt/" + clair + ".txt");
 
     if (!f.is_open()) {
 
         throw std::runtime_error("Impossible d'ouvrir le fichier " + clair + "!");
     }
 
-    f_out.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + chiffre + ".txt");
+    f_out.open("../fichiers_txt/" + chiffre + ".txt");
 
     if (!f_out.is_open()) {
 
         throw std::runtime_error("Impossible d'ouvrir le fichier " + chiffre + "!");
-    }
-
-    if (key < 0 or key > 25) {
-        throw std::invalid_argument("key invalide");
     }
 
     string line;
