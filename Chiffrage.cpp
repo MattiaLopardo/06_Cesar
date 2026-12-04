@@ -12,12 +12,13 @@ void Chiffrage(const string& clair, const string& chiffre,int key) {
     ifstream f;
     ofstream f_out;
     f.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + clair + ".txt");
-    f_out.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + chiffre + ".txt");
 
     if (!f.is_open()) {
 
         throw std::runtime_error("Impossible d'ouvrir le fichier " + clair + "!");
     }
+
+    f_out.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + chiffre + ".txt");
 
     if (!f_out.is_open()) {
 
@@ -28,9 +29,8 @@ void Chiffrage(const string& clair, const string& chiffre,int key) {
         throw std::invalid_argument("key invalide");
     }
 
-    while (f) {
-        string line;
-        getline(f, line);
+    string line;
+    while (getline(f, line)) {
         for (char& c : line) {
             if (c >= 'A' && c <= 'Z') {
                 c = static_cast<char>('A' + (c - 'A' + key)% 26);
@@ -40,7 +40,10 @@ void Chiffrage(const string& clair, const string& chiffre,int key) {
 
         }
 
-        f_out << line << endl;
+        f_out << line;
+        if (!f.eof()) {
+            f_out << endl;
+        }
     }
 
 

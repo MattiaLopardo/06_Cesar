@@ -13,7 +13,7 @@ using namespace std;
 int main(){
 
     SetConsoleOutputCP(CP_UTF8); // Permet d'afficher des lettres accentuées
-    int key = 25;
+    int key = 3;
 
     if (key == 0) {
         cout << "Clé nulle : aucun fichier de sortie produit." << endl;
@@ -30,15 +30,7 @@ int main(){
     try {
         Chiffrage(clair,chiffre,key);
         cout << "Texte chiffré enregistré dans chiffre.txt." << endl;
-    }
-    catch (std::runtime_error& e) {
-        cout << e.what() << endl;
-    }
-    catch (std::invalid_argument& e) {
-        cout << e.what() << endl;
-    }
 
-    try {
         Dechiffrage(chiffre, dechiffre, key);
         cout << "Texte déchiffré enregistré dans dechiffre.txt." << endl;
     }

@@ -12,12 +12,13 @@ void Dechiffrage(const std::string& chiffre, const std::string& dechiffre,int ke
     ifstream f;
     ofstream f_out;
     f.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + chiffre + ".txt");
-    f_out.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + dechiffre + ".txt");
 
     if (!f.is_open()) {
 
         throw std::runtime_error("Impossible d'ouvrir le fichier " + chiffre + "!");
     }
+
+    f_out.open("C:/Users/matti/CLionProjects/06_Cesar/fichiers_txt/" + dechiffre + ".txt");
 
     if (!f_out.is_open()) {
 
@@ -28,9 +29,8 @@ void Dechiffrage(const std::string& chiffre, const std::string& dechiffre,int ke
         throw std::invalid_argument("key invalide");
     }
 
-    while (f) {
-        string line;
-        getline(f, line);
+    string line;
+    while (getline(f, line)) {
         for (char& c : line) {
             if (c >= 'A' && c <= 'Z') {
                 c = static_cast<char>('Z' - ('Z' - c + key)% 26);
@@ -40,7 +40,10 @@ void Dechiffrage(const std::string& chiffre, const std::string& dechiffre,int ke
 
         }
 
-        f_out << line << endl;
+        f_out << line;
+        if (!f.eof()) {
+            f_out << endl;
+        }
     }
 
 
