@@ -12,7 +12,7 @@ void Chiffrage(const string& clair, const string& chiffre,int key) {
     if (key < 0 or key > 25) {
         throw std::invalid_argument("key invalide");
     }
-    //Couvre le cas où la fonction est appelée pas depuis le main et avec key = 0.
+    //Couvre le cas où la fonction est appelée en dehors du main et avec key = 0.
     if (key == 0) {
         return;
     }
